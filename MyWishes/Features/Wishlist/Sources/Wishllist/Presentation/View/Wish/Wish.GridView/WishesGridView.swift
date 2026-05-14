@@ -12,14 +12,20 @@ extension Wishlist {
         
         let wishes: [Wish.Model]
         
+        let columns: [GridItem] = [
+            GridItem(.flexible(), spacing: 16) ,
+            GridItem(.flexible(), spacing: 16)
+        ]
+        
         var body: some View {
-            LazyVGrid(
-                columns: [GridItem],
-                alignment: .leading,
-                spacing: 10,
-                pinnedViews: .sectionHeaders) {
-                    <#code#>
+            ScrollView {
+                LazyVGrid(columns: columns, spacing: 16) {
+                    ForEach(wishes) { wish in
+                        Wish.ContentView(wish: wish)
+                    }
                 }
+                .padding()
+            }
         }
     }
 }

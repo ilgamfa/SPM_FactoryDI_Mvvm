@@ -22,27 +22,28 @@ struct RootContentView: View {
         // Связываем TabView с selectedTab из AppRouter
         TabView(selection: $router.selectedTab) {
             
-            // --- ТАБ 1: ИДЕИ ---
-            NavigationStack(path: $router.ideasPath) {
-                Ideas.Assembly.buildView()
+            Tab("Ideas", systemImage: "lightbulb", value: AppRouter.Tab.ideas) {
+                NavigationStack(path: $router.ideasPath) {
+                    Ideas.Assembly.buildView()
+                }
             }
-            .tabItem { Label("Ideas", systemImage: "lightbulb") }
-            .tag(AppRouter.Tab.ideas)
             
-            // --- ТАБ 2: ЖЕЛАНИЯ ---
-            NavigationStack(path: $router.wishlistPath) {
-                Wishlist.Assembly.buildView()
+            Tab("Wishlist", systemImage: "star", value: AppRouter.Tab.wishlist) {
+                NavigationStack(path: $router.wishlistPath) {
+                    Wishlist.Assembly.buildView()
+                }
             }
-            .tabItem { Label("Wishlist", systemImage: "star") }
-            .tag(AppRouter.Tab.wishlist)
-            
-            // --- ТАБ 3: ДРУЗЬЯ ---
-            NavigationStack(path: $router.friendsPath) {
-                FriendsList.Assembly.buildView()
+           
+            Tab("Friends", systemImage: "person.2", value: AppRouter.Tab.friends) {
+                NavigationStack(path: $router.friendsPath) {
+                    FriendsList.Assembly.buildView()
+                }
             }
-            .tabItem { Label("Friends", systemImage: "person.2") }
-            .tag(AppRouter.Tab.friends)
         }
+        .tabViewBottomAccessory {
+            Image(systemName: "plus")
+        }
+        .tabBarMinimizeBehavior(.onScrollUp)
     }
 }
 

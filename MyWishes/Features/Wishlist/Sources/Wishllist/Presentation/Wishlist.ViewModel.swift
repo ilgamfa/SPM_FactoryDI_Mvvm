@@ -39,13 +39,15 @@ extension Wishlist {
             do {
                 async let profileCard = interactor.loadProfile()
                 async let events = interactor.loadEvents()
+                async let wishes = interactor.loadWishes()
                 
                 let loadedEvents = try await events
                 self.selectedEventId = loadedEvents.first?.id
                 
                 let screenData = try await ScreenData(
                     profileCard: profileCard,
-                    events: events
+                    events: events,
+                    wishes: wishes
                 )
                 
                 state = .success(screenData)

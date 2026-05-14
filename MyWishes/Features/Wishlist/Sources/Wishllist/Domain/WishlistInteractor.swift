@@ -11,6 +11,7 @@ extension Wishlist {
     protocol InteractorProtocol: Sendable {
         func loadProfile() async throws -> ProfileCard.Model
         func loadEvents() async throws -> [Event.Model]
+        func loadWishes() async throws -> [Wish.Model]
     }
     
     final class Interactor: InteractorProtocol {
@@ -28,6 +29,10 @@ extension Wishlist {
         func loadEvents() async throws -> [Event.Model] {
             try await repository.loadEvents()
         }
+        
+        func loadWishes() async throws -> [Wishlist.Wish.Model] {
+            try await repository.loadWishes()
+        }
     }
 }
 
@@ -41,6 +46,10 @@ extension Wishlist {
         
         func loadEvents() async throws -> [Wishlist.Event.Model] {
             Wishlist.Event.Model.mockEvents()
+        }
+        
+        func loadWishes() async throws -> [Wishlist.Wish.Model] {
+            Wish.Model.mockWishes()
         }
     }
     #endif

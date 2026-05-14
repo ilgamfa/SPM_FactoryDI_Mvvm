@@ -11,6 +11,7 @@ extension Wishlist {
     protocol RepositoryProtocol: Sendable {
         func loadProfile() async throws -> ProfileCard.Model
         func loadEvents() async throws -> [Event.Model]
+        func loadWishes() async throws -> [Wish.Model]
     }
     
     final class Repository: RepositoryProtocol {
@@ -20,6 +21,10 @@ extension Wishlist {
         
         func loadEvents() async throws -> [Wishlist.Event.Model] {
             Event.Model.mockEvents()
+        }
+        
+        func loadWishes() async throws -> [Wishlist.Wish.Model] {
+            Wish.Model.mockWishes()
         }
     }
 }

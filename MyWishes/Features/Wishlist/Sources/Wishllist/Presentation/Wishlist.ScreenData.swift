@@ -11,5 +11,6 @@ extension Wishlist {
     struct ScreenData {
         let profileCard: ProfileCard.Model
         let events: [Event.Model]
+        let wishes: [Wish.Model]
     }
 }
