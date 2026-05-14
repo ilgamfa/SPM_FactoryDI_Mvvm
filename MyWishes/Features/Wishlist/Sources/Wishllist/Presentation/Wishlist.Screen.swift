@@ -44,8 +44,6 @@ extension Wishlist {
                             }
                         }
                     )
-                        
-                    WishesGridView()
                 }
                 .background(.blue.opacity(0.1))
             case .error(let error):
